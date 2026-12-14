@@ -1,0 +1,99 @@
+<!-- Mortgage Services -->
+
+<section id="services" class="max-w-7xl mx-auto px-6 py-20">
+
+<div class="text-center mb-12">
+
+    <h2 class="text-3xl font-bold text-navy">
+        Mortgage Services
+    </h2>
+
+    <p class="text-slate-600 mt-3">
+        Explore mortgage solutions for different stages of life.
+    </p>
+
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+    {% for service in services %}
+
+    <div class="bg-white p-7 rounded-xl border border-slate-200 hover:shadow-lg transition">
+
+        {% if service.tag %}
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-gold border border-slate-200 mb-4">
+            {{ service.tag }}
+        </span>
+        {% endif %}
+
+        <h3 class="text-xl font-bold text-navy">
+            {{ service.name }}
+        </h3>
+
+        <p class="text-slate-600 mt-4">
+            {{ service.description }}
+        </p>
+
+    </div>
+
+    {% empty %}
+
+    <p class="text-slate-600 col-span-full text-center">
+        Mortgage services will be listed here soon.
+    </p>
+
+    {% endfor %}
+
+</div>
+
+</section>
+
+<!-- Independent Broker Comparison -->
+
+<section class="bg-slate-100 py-20">
+
+<div class="max-w-7xl mx-auto px-6">
+
+    <h2 class="text-3xl font-bold text-navy text-center mb-10">
+        Why Choose an Independent Mortgage Broker?
+    </h2>
+
+    <div class="overflow-x-auto bg-white rounded-xl border border-slate-200">
+
+        <table class="w-full text-left">
+
+            <thead class="bg-navy text-white">
+                <tr>
+                    <th class="p-5">Features</th>
+                    <th class="p-5">Independent Broker</th>
+                    <th class="p-5">Single Lender</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr class="border-b border-slate-200">
+                    <td class="p-5 font-medium text-navy">Mortgage options</td>
+                    <td class="p-5">Potentially broader choice</td>
+                    <td class="p-5">Own products</td>
+                </tr>
+
+                <tr class="border-b border-slate-200">
+                    <td class="p-5 font-medium text-navy">Personal guidance</td>
+                    <td class="p-5">Broker-led support</td>
+                    <td class="p-5">Lender-led support</td>
+                </tr>
+
+                <tr>
+                    <td class="p-5 font-medium text-navy">Protection advice</td>
+                    <td class="p-5">Integrated cover review</td>
+                    <td class="p-5">Limited to in-house range</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</section>
