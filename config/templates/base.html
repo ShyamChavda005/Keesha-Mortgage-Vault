@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Keesha Mortgage Vault{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+    <link rel="icon" href="{% static 'images/interest-rate.png' %}" type="image/x-icon">
+
+    {% block extra_head %}
+    {% endblock %}
+</head>
+
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200">
+        <nav class="max-w-7xl mx-auto px-6 py-5 flex flex-wrap justify-between items-center gap-4">
+
+            <a href="{% url 'home' %}" class="text-2xl font-bold text-navy">
+                KMV<span class="text-gold">.</span>
+            </a>
+
+            <div class="flex flex-wrap items-center gap-6 md:gap-8">
+                <a href="{% url 'home' %}" class="hover:text-gold transition">Home</a>
+
+                <a href="{% url 'about' %}" class="hover:text-gold transition">About</a>
+
+                <a href="{% url 'mortgage' %}" class="hover:text-gold transition">
+                    Mortgage Services
+                </a>
+
+                <a href="{% url 'contact' %}"
+                   class="bg-navy text-white px-5 py-3 rounded-lg hover:bg-slate-800 transition">
+                    Book Consultation
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- Page Content -->
+    <main class="flex-1">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white mt-16">
+
+        <div class="max-w-7xl mx-auto px-6 py-12">
+
+            <h2 class="text-xl font-bold">Keesha Mortgage Vault</h2>
+
+            <p class="mt-4 text-sm text-slate-300 max-w-2xl">
+                Your home may be repossessed if you do not keep up
+                repayments on your mortgage.
+            </p>
+
+            <div class="border-t border-slate-600 mt-8 pt-6 text-sm text-slate-300">
+                © {% now "Y" %} Keesha Mortgage Vault. All rights reserved.
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

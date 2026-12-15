@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-6 py-16 md:py-24">
+        <div class="max-w-3xl">
+
+            <span class="text-gold font-semibold uppercase tracking-wider text-sm">
+                Your Mortgage Journey Starts Here
+            </span>
+
+            <h1 class="text-4xl sm:text-5xl font-bold text-navy leading-tight mt-5">
+                Clear UK Mortgage Pathways
+            </h1>
+
+            <p class="text-lg text-slate-600 mt-6 leading-relaxed">
+                Get guidance through your mortgage journey with
+                personalised support and clear mortgage options.
+            </p>
+
+            <div class="flex flex-wrap gap-4 mt-8">
+                <a href="#guide"
+                   class="bg-navy text-white px-7 py-4 rounded-lg font-semibold hover:bg-slate-800 transition">
+                    Download Free Guide
+                </a>
+
+                <a href="{% url 'contact' %}"
+                   class="border border-navy text-navy px-7 py-4 rounded-lg font-semibold hover:bg-slate-50 transition">
+                    Book Free Consultation
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% include "partials/services.html" %}
+
+<!-- Free Mortgage Guide & Calculator Anchor -->
+<section id="guide" class="bg-white border-t border-slate-200 py-20">
+    <div id="calculator" class="max-w-7xl mx-auto px-6">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 md:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+            <div class="max-w-2xl">
+                <span class="text-gold font-semibold uppercase tracking-wider text-xs">
+                    Free Borrower Resource
+                </span>
+                <h2 class="text-3xl font-bold text-navy mt-2">
+                    UK Homebuyer &amp; Remortgage Preparation Guide
+                </h2>
+                <p class="text-slate-600 mt-4 leading-relaxed">
+                    Learn how UK lenders assess affordability, deposit requirements,
+                    credit history, and upfront costs before you submit an
+                    Agreement in Principle.
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-4 shrink-0">
+                <a href="#contact"
+                   class="bg-navy text-white px-7 py-4 rounded-lg font-semibold hover:bg-slate-800 transition">
+                    Request Free Guide
+                </a>
+                <a href="{% url 'mortgage' %}"
+                   class="border border-navy text-navy px-7 py-4 rounded-lg font-semibold hover:bg-white transition">
+                    Compare Options
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% include "partials/testimonials.html" %}
+{% include "partials/contact_cta.html" %}
+
+{% endblock %}
