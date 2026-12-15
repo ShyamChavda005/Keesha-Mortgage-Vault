@@ -1,7 +1,5 @@
 {% extends "base.html" %}
 
-{% block title %}Home | Keesha Mortgage Vault{% endblock %}
-
 {% block content %}
 
 <!-- Hero Section -->
@@ -28,7 +26,7 @@
                     Download Free Guide
                 </a>
 
-                <a href="#contact"
+                <a href="{% url 'contact' %}"
                    class="border border-navy text-navy px-7 py-4 rounded-lg font-semibold hover:bg-slate-50 transition">
                     Book Free Consultation
                 </a>

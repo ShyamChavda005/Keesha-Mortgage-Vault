@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 
-{% block title %}Contact | Keesha Mortgage Vault{% endblock %}
+{% block title %}Book Consultation | Keesha Mortgage Vault{% endblock %}
 
 {% block content %}
 
+<!-- Page Header -->
 <section class="bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-6 py-16">
         <span class="text-gold font-semibold uppercase tracking-wider text-sm">
@@ -14,11 +15,203 @@
         </h1>
         <p class="text-lg text-slate-600 mt-4 max-w-2xl">
             Speak with Keesha Mortgage Vault to discuss your borrowing goals,
-            timeline, and next steps.
+            deposit position, timeline, and available UK mortgage pathways.
         </p>
     </div>
 </section>
 
-{% include "partials/contact_cta.html" %}
+<!-- Consultation Booking UI (Frontend) -->
+<section class="max-w-7xl mx-auto px-2 py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 items-start">
+
+        <!-- Booking Form Card -->
+        <div class="lg:col-span-2 bg-white p-8 md:p-10 rounded-xl border border-slate-200">
+            <h2 class="text-2xl font-bold text-navy">
+                Request Your Appointment
+            </h2>
+            <p class="text-sm text-slate-600 mt-2">
+                Choose your preferred mortgage service, date, and consultation format.
+            </p>
+
+            <div id="booking-feedback"
+                class="hidden mt-6 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+            </div>
+
+            <form id="consultation-form" class="mt-6 space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="full_name" class="block text-sm font-semibold text-navy mb-2">
+                            Full Name *
+                        </label>
+                        <input id="full_name" name="full_name" type="text" required placeholder="e.g. Sarah Patel"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:border-navy focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-navy mb-2">
+                            Email Address *
+                        </label>
+                        <input id="email" name="email" type="email" required placeholder="you@example.co.uk"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:border-navy focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="phone" class="block text-sm font-semibold text-navy mb-2">
+                            Phone Number *
+                        </label>
+                        <input id="phone" name="phone" type="tel" required placeholder="e.g. 07700900123" maxlength="11"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:border-navy focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label for="service_type" class="block text-sm font-semibold text-navy mb-2">
+                            Mortgage Service *
+                        </label>
+                        <select id="service_type" name="service_type" required
+                            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 focus:border-navy focus:outline-none">
+                            {% for service in services %}
+                                <option value="{{ service.id }}"> {{ service.name }} </option>
+                            {% endfor %}
+                            <option value="General Mortgage Enquiry">General Mortgage Enquiry</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label for="preferred_date" class="block text-sm font-semibold text-navy mb-2">
+                            Preferred Date *
+                        </label>
+                        <input id="preferred_date" name="preferred_date" type="date" required
+                            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 focus:border-navy focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label for="preferred_time" class="block text-sm font-semibold text-navy mb-2">
+                            Preferred Time *
+                        </label>
+                        <select id="preferred_time" name="preferred_time" required
+                            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 focus:border-navy focus:outline-none">
+                            <option value="Morning (9:00 AM - 12:00 PM)">Morning (9:00 AM - 12:00 PM)</option>
+                            <option value="Afternoon (12:00 PM - 5:00 PM)">Afternoon (12:00 PM - 5:00 PM)</option>
+                            <option value="Evening (5:00 PM - 7:00 PM)">Evening (5:00 PM - 7:00 PM)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="consultation_mode" class="block text-sm font-semibold text-navy mb-2">
+                            Consultation Format *
+                        </label>
+                        <select id="consultation_mode" name="consultation_mode" required
+                            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 focus:border-navy focus:outline-none">
+                            <option value="Video Call">Video Call</option>
+                            <option value="Phone Call">Phone Call</option>
+                            <option value="Croydon Office (In-Person)">Croydon Office (In-Person)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="notes" class="block text-sm font-semibold text-navy mb-2">
+                        Tell Us About Your Plans
+                    </label>
+                    <textarea id="notes" name="notes" rows="4" style="resize: none;"
+                        placeholder="Briefly share your property plans, deposit, or questions (optional)."
+                        class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:border-navy focus:outline-none"></textarea>
+                </div>
+
+                <div>
+                    <label for="consent" class="flex items-start gap-3 text-sm text-slate-600 cursor-pointer">
+                        <input id="consent" name="consent" type="checkbox" required
+                            class="mt-1 h-4 w-4 rounded border-slate-300 text-navy focus:ring-navy">
+                        <span>
+                            * I consent to Keesha Mortgage Vault using my enquiry details to contact me regarding my
+                            mortgage consultation. 
+                        </span>
+                    </label>
+                </div>
+
+                <button type="submit"
+                    class="w-full sm:w-auto bg-navy text-white px-8 py-4 rounded-lg font-semibold hover:bg-slate-800 transition">
+                    Book Free Consultation
+                </button>
+            </form>
+        </div>
+
+        <!-- Sidebar Details -->
+        <div class="space-y-6">
+            <div class="bg-white p-7 rounded-xl border border-slate-200">
+                <span class="text-gold font-semibold uppercase tracking-wider text-xs">
+                    What To Expect
+                </span>
+                <h3 class="text-xl font-bold text-navy mt-2">
+                    Your 30-Minute Discovery Call
+                </h3>
+                <ul class="mt-4 space-y-3 text-sm text-slate-600">
+                    <li class="flex items-start gap-2">
+                        <span class="font-bold text-gold">1.</span>
+                        <span>Review your income, deposit, and borrowing goals.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="font-bold text-gold">2.</span>
+                        <span>Walk through suitable UK mortgage &amp; protection pathways.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="font-bold text-gold">3.</span>
+                        <span>Receive clear next steps with zero obligation.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-white p-7 rounded-xl border border-slate-200">
+                <span class="text-gold font-semibold uppercase tracking-wider text-xs">
+                    Practice Details
+                </span>
+                <h3 class="text-xl font-bold text-navy mt-2">
+                    Croydon &amp; UK-Wide
+                </h3>
+                <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                    Available via video call, telephone, or by appointment at our
+                    Croydon, Greater London office.
+                </p>
+                <p class="text-xs text-slate-500 mt-4 pt-4 border-t border-slate-200">
+                    CeMAP 1, 2 &amp; 3 qualified advice. Your home may be repossessed
+                    if you do not keep up repayments on your mortgage.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    (function () {
+        const dateInput = document.getElementById('preferred_date');
+        const form = document.getElementById('consultation-form');
+        const feedback = document.getElementById('booking-feedback');
+        if (dateInput) {
+            dateInput.min = new Date().toISOString().split('T')[0];
+        }
+        if (form && feedback) {
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                if (!form.reportValidity()) {
+                    return;
+                }
+                const name = document.getElementById('full_name').value.trim();
+                const service = document.getElementById('service_type').value;
+                const date = dateInput.value;
+                const slot = document.getElementById('preferred_time').value;
+                feedback.textContent =
+                    'Thank you, ' + name + '. Your ' + service + ' consultation preview for ' +
+                    date + ' (' + slot + ') is ready.';
+                feedback.classList.remove('hidden');
+                form.reset();
+            });
+        }
+    })();
+</script>
 
 {% endblock %}

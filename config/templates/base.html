@@ -8,6 +8,10 @@
     <title>{% block title %}Keesha Mortgage Vault{% endblock %}</title>
 
     <link rel="stylesheet" href="{% static 'css/output.css' %}">
+    <link rel="icon" href="{% static 'images/interest-rate.png' %}" type="image/x-icon">
+
+    {% block extra_head %}
+    {% endblock %}
 </head>
 
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
